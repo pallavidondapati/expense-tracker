@@ -1,0 +1,62 @@
+body{
+    font-family: "comfortaa",serif;
+ }
+ .header{
+    background-color: blueviolet;
+    color: white;
+    padding-left: 25px;
+    font-size: large;
+ }
+ .form{
+    display: flex;
+    justify-content: space-around;
+    width: 95%;
+    margin: auto;
+    border-radius: 8px;
+    box-shadow: 4px 4px 2px rgba(0,0,0,0.25);
+    padding: 25px 0px;
+ }
+#plus{
+    background-color: blueviolet;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: x-large;
+    font-weight: 600;
+    color: white;
+}
+.inputs{
+    width:30%;
+
+}
+.cards{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 5%;
+}
+.card{
+    background-color: blueviolet;
+    border: 0px;
+    border-radius: 3%;
+    height: 150px;
+     box-shadow:4px 4px 2px rgba(0,0,0,0.25);
+}
+.card-body{
+    color: white;
+}
+#totalIncome{
+    font-size: 40px;
+}
+.Transaction-table{
+    border: 1px black solid;
+    width: 95%;
+    margin-top:35px;
+    margin-left: 35px;
+    border-radius: 5%;
+    font-weight: 900;
+}
+#headerrow{
+    background-color: blueviolet;
+    padding: 25px 5px;
+    color: white;
+}

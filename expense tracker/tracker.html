@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="tracker.css">
+  </head>
+  <body>
+    <div class="header">
+        <p>Expense<br>Tracker 💰</p>
+    </div>
+
+    <!-- Input Form -->
+    <div class="form">
+        <div class="form-floating inputs">
+          <input type="date" class="form-control dateinput" id="floatingInputDate" placeholder="Select date">
+          <label for="floatingInputDate">Date</label>
+        </div>
+
+        <select class="form-select inputs Transactioninput" aria-label="Default select example">
+          <option selected disabled>Transaction Type</option>
+          <option value="Income">Income</option>
+          <option value="Expense">Expense</option>
+        </select>
+
+        <div class="form-floating inputs">
+          <input type="number" class="form-control amountinput" id="floatingInputAmount" placeholder="Enter amount">
+          <label for="floatingInputAmount">Amount</label>
+        </div>
+
+        <button class="btn btn-primary" id="plus" onclick="printvalue()">+</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+        <div class="card" style="width: 18rem;">
+          <div class="card-body">
+            <h5 class="card-title">Total Income 💰</h5>
+            <span id="totalIncome">0</span>
+          </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+          <div class="card-body">
+            <h5 class="card-title">Total Expenses 💰</h5>
+            <span id="expense">0</span>
+          </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+          <div class="card-body">
+            <h5 class="card-title">Balance 💰</h5>
+            <span id="balance">0</span>
+          </div>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <table class="Transaction-table table" id="table">
+        <thead>
+            <tr>
+                <th>Amount</th>
+                <th>Transaction Type</th>
+                <th>Transaction Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <!-- Default Sample Row -->
+            <tr>
+              <td>10499</td>
+              <td>Income</td>
+              <td>2006-03-15</td>
+              <td>
+                <button class="btn btn-md delete-button" onclick="deleteRow(this)">
+                  <img src="./delete.png" width="25" height="25">
+                </button>
+              </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- JavaScript -->
+    <script>
+      const tableBody = document.getElementById('tableBody');
+      const totalIncomeEl = document.getElementById('totalIncome');
+      const totalExpenseEl = document.getElementById('expense');
+      const balanceEl = document.getElementById('balance');
+
+      function updateTotals() {
+        let totalIncome = 0;
+        let totalExpense = 0;
+
+        tableBody.querySelectorAll('tr').forEach(row => {
+          const amount = parseInt(row.cells[0]?.innerText) || 0;
+          const type = row.cells[1]?.innerText;
+          if (type === "Income") totalIncome += amount;
+          else if (type === "Expense") totalExpense += amount;
+        });
+
+        totalIncomeEl.innerText = totalIncome;
+        totalExpenseEl.innerText = totalExpense;
+        balanceEl.innerText = totalIncome - totalExpense;
+      }
+
+      function deleteRow(button) {
+        const row = button.closest('tr');
+        if (row) row.remove();
+        updateTotals();
+      }
+
+      function printvalue() {
+        const date = document.querySelector('.dateinput').value;
+        const transactionType = document.querySelector('.Transactioninput').value;
+        const amount = parseInt(document.querySelector('.amountinput').value);
+
+        if (!date || !transactionType || isNaN(amount)) {
+          alert("Please fill all fields!");
+          return;
+        }
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${amount}</td>
+          <td>${transactionType}</td>
+          <td>${date}</td>
+          <td>
+            <button class="btn btn-md delete-button" onclick="deleteRow(this)">
+              <img src="./recycle-bin.png" width="25" height="25">
+            </button>
+          </td>
+        `;
+
+        tableBody.appendChild(row);
+        updateTotals();
+
+        // Reset inputs
+        document.querySelector('.amountinput').value = '';
+        document.querySelector('.Transactioninput').value = 'Transaction Type';
+        document.querySelector('.dateinput').value = '';
+      }
+
+      // Initialize totals on load
+      updateTotals();
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
